@@ -29,7 +29,7 @@ Asi, considerando esto, el espacio de estados es el conjunto de todas las config
 
 Ejemplo de espacio de estados:
 
-![image.png](image.png)
+![Espacio de estados](https://github.com/user-attachments/assets/c664372d-debc-4b0f-9186-e36e441ec72a)
 
 En la imagen se puede ver un ejemplo de un tablero de Sudoku (estado inicial), un estado con una celda llena (estado intermedio) y un estado final (meta). El espacio de estados mostrado es muy reducido, debido a que hay demasiados estados posibles que pueden ser alcanzados desde el estado inicial. Por lo que, en la imagen, las areas grises de arriba y abajo representan el espacio de estados total que no se muestra.
 

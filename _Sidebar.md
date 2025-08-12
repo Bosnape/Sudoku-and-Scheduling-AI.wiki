@@ -1,4 +1,4 @@
 ## Problemas Implementados
 
-- [[Agente de Busqueda - Sudoku]]
+- [[Agente de Busqueda ‐ Sudoku]]
 - [[Algoritmo Genetico - Scheduling]]

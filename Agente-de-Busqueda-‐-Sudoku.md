@@ -1,1 +1,67 @@
-Todo
+## Problema seleccionado: Sudoku
+
+Para el problema de un agente de busqueda, elegimos desarrollar un agente que resuelva un Sudoku proporcionado, de forma eficiente. Aunque el problema es relativamente sencillo, hay que tener en cuenta que el numero de estados posibles es muy grande, por lo que se requiere de una gran cantidad de búsqueda y de estrategias para resolverlo de manera eficiente.
+
+## Justificación del algoritmo de búsqueda
+
+A continuacion, compararemos dos algoritmos de búsqueda en terminos de sus caracteristicas: A* Search y Greedy Best-First Search.
+
+| Caracteristica | A* Search | Greedy Best-First Search |
+| ------------ | :-------: | :----------------------: |
+| Completitud | Si | No |
+| Optimalidad | Si | No |
+| Complejidad en memoria | O(b^d) | O(b^d) |
+| Complejidad temporal | O(b^d) | O(b^d) |
+
+> Nota: 'b' es el factor de ramificacion (el maximo numero de sucesores para cualquier estado dado) y 'd' es la profundidad de la solucion (el numero de acciones necesarias para llegar a la meta desde el estado inicial).
+
+Usaremos el algoritmo de A* Search para resolver el problema de Sudoku, ya que es un algoritmo que es tanto completo como optimo (si el costo de la heuristica es admisible y consistente).
+
+## Definicion del espacio de estados
+
+El juego de Sudoku es un juego de logica que consiste en llenar un tablero de 9x9 con numeros del 1 al 9, de manera que cada fila, columna y region (3x3) contenga todos los numeros del 1 al 9.
+Asi, considerando esto, el espacio de estados es el conjunto de todas las configuraciones posibles de un tablero 9x9 a partir de un tablero inicial; siempre y cuando se cumplan las reglas del juego.
+
+- States (estados): Matrices de 9x9 con numeros del 1 al 9.
+- Actions (acciones): Poner un numero en una celda vacia (indicada por un 0).
+- Result (modelo de transicion): Una nueva celda llena con un numero del 1 al 9.
+- Action cost (costo): 1. Llenar cada celda tiene un costo de 1.
+
+Ejemplo de espacio de estados:
+
+![image.png](image.png)
+
+En la imagen se puede ver un ejemplo de un tablero de Sudoku (estado inicial), un estado con una celda llena (estado intermedio) y un estado final (meta). El espacio de estados mostrado es muy reducido, debido a que hay demasiados estados posibles que pueden ser alcanzados desde el estado inicial. Por lo que, en la imagen, las areas grises de arriba y abajo representan el espacio de estados total que no se muestra.
+
+## Diseño de la heuristica
+
+Una heuristica es una funcion que estima el costo de llegar a la meta desde un estado. En el ejercicio de Sudoku el costo puede ser el numero de celdas vacias, la sumatoria de opciones posibles para cada celda vacia, entre otras. Asi pues, se tiene que:
+
+1. h1(n) = numero de celdas vacias en el estado n.
+2. h2(n) = sumatoria de opciones posibles para cada celda vacia en el estado n.
+
+La primera opcion es la mas simple y la mas rapida de calcular, pero no es la mas precisa. Por otro lado, la segunda opcion es la mas precisa, pero a su vez es mas lenta de calcular.
+
+Por ende, usaremos la primera opcion h1(n).
+
+### Admisibilidad
+
+Una heurística es admisible si nunca sobreestima el costo real mínimo desde el estado actual hasta la meta. En este caso, el costo real mínimo para llegar a la meta es al menos el número de celdas vacías, debido a que cada celda vacía debe ser llenada con un número del 1 al 9. Asi pues, si faltan h1(n) celdas vacias, el costo real es mayor o igual a h1(n).
+
+Por ende, h1(n) es admisible.
+
+### Consistencia
+
+Una heurística es consistente si el costo estimado para llegar a la meta desde un estado n es menor o igual al costo estimado para llegar a la meta desde un estado n' mas el costo real de llegar desde n a n'. Es decir, h(n) ≤ c(n, a, n') + h(n').
+
+Supongamos que n' es un estado generado a partir de un estado n despues de llenar una celda vacia. Entonces, se tiene que h1(n') = h1(n) - 1. Asi pues, 
+
+> h1(n) ≤ c(n, a, n') + h1(n')  
+> h1(n) ≤ 1 + h1(n'), donde c(n, a, n') = 1  
+> h1(n) ≤ 1 + (h1(n) - 1)  
+> h1(n) ≤ h1(n)
+
+Por ende, h1(n) es consistente.
+
+## Analisis y Conclusiones
+

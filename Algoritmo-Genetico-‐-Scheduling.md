@@ -54,7 +54,7 @@ Maximizamos:
 
 ---
 
-## 5) Restricciones (ejemplo)
+## 5) Restricciones
 
 | Tipo    | Regla                       | Ejemplo                                                    |
 |---------|-----------------------------|-------------------------------------------------------------|

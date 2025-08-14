@@ -42,15 +42,7 @@ La solución deseada es un calendario **sin solapamientos**, realista y equilibr
 
 Maximizamos:
 
-$$
-\text{fitness} =
-\underbrace{w_p \cdot \text{PuntajePrioridades}}_{\text{recompensa}} +
-\underbrace{w_b \cdot \text{BalanceDiario}}_{\text{recompensa}} -
-\underbrace{w_s \cdot \text{PenalizaciónSueño}}_{\text{penalización}} -
-\underbrace{w_c \cdot \text{Conflictos/Solapamientos}}_{\text{penalización}} -
-\underbrace{w_r \cdot \text{RestriccionesVioladas}}_{\text{penalización}}
-$$
-
+<img width="921" height="56" alt="image" src="https://github.com/user-attachments/assets/051be8fd-a5f7-402b-8154-db2bcb8cf3fe" />
 
 - **PuntajePrioridades:** suma de minutos en actividades ponderadas por su prioridad (p. ej., prioridad 3 para “estudio”, 2 para “gimnasio”, 1 para “hobby”).
 - **BalanceDiario:** recompensa que crece cuando el tiempo de actividades clave se distribuye entre los días (p. ej., varianza baja).
@@ -59,6 +51,19 @@ $$
 - **RestriccionesVioladas:** límites máximos/mínimos por actividad/día/semana, ventanas preferidas (ej. gimnasio no después de 21:00), etc.
 
 **Sugerencia de pesos iniciales:** *(Luego se calibran empíricamente).*
+
+---
+
+## 5) Restricciones (ejemplo)
+
+| Tipo    | Regla                       | Ejemplo                                                    |
+|---------|-----------------------------|-------------------------------------------------------------|
+| **Duras**   | Franjas fijas                | Clases: Lun/Mié/Vie 8:00–12:00 (bloques fijos = 1)           |
+| **Duras**   | Sueño mínimo diario          | ≥ 7 h (≥ 14 bloques)                                        |
+| **Duras**   | Máx. horas por actividad/día | Gimnasio ≤ 2 h                                              |
+| **Blandas** | Ventanas preferidas          | Estudio 18:00–21:00 (recompensa si se cumple)               |
+| **Blandas** | Balance semanal              | Repartir hobby en ≥ 3 días                                  |
+
 
 ---
 

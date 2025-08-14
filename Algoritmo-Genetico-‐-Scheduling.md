@@ -30,13 +30,13 @@ La solución deseada es un calendario **sin solapamientos**, realista y equilibr
 - **Horizonte:** 7 días → 7 × 48 = 336 genes.
 - **Gen:** actividad asignada a ese bloque (valor entero o etiqueta).
 - **Alfabeto de actividades:**
- - 0 = Vacío/Libre
- - 1 = Clases
- - 2 = Trabajo
- - 3 = Gimnasio
- - 4 = Estudio
- - 5 = Hobby
- - 6 = Sueño
+  - 0 = Vacío/Libre
+  - 1 = Clases
+  - 2 = Trabajo
+  - 3 = Gimnasio
+  - 4 = Estudio
+  - 5 = Hobby
+  - 6 = Sueño
 
 - **Nota:** Para franjas fijas (clases/trabajo), esos genes se fijan y no se modifican por operadores.
 

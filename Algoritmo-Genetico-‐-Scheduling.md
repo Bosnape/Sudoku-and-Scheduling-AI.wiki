@@ -42,6 +42,16 @@ La solución deseada es un calendario **sin solapamientos**, realista y equilibr
 
 Maximizamos:
 
+$$
+\text{fitness} =
+\underbrace{w_p \cdot \text{PuntajePrioridades}}_{\text{recompensa}} +
+\underbrace{w_b \cdot \text{BalanceDiario}}_{\text{recompensa}} -
+\underbrace{w_s \cdot \text{PenalizaciónSueño}}_{\text{penalización}} -
+\underbrace{w_c \cdot \text{Conflictos/Solapamientos}}_{\text{penalización}} -
+\underbrace{w_r \cdot \text{RestriccionesVioladas}}_{\text{penalización}}
+$$
+
+
 - **PuntajePrioridades:** suma de minutos en actividades ponderadas por su prioridad (p. ej., prioridad 3 para “estudio”, 2 para “gimnasio”, 1 para “hobby”).
 - **BalanceDiario:** recompensa que crece cuando el tiempo de actividades clave se distribuye entre los días (p. ej., varianza baja).
 - **PenalizaciónSueño:** penaliza si el total de bloques de sueño/día < mínimo (p. ej., 7 h = 14 bloques).

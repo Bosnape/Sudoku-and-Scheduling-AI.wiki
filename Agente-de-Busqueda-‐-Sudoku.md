@@ -65,3 +65,9 @@ Por ende, h1(n) es consistente.
 
 ## Analisis y Conclusiones
 
+En el desarrollo del agente de búsqueda para la solución del sudoku pudimos ver como una correcta definición del espacio de estados y acciones hacen que un algoritmo tan general como lo es A* Search sea aplicable para diversos problemas. Si a un humano se le dan las tareas de encontrar la ruta mas corta entre dos lugares y resolver un sudoku, lo normal es que este plantee un paso a paso de su solución muy diferente en ambos casos. Pero al hacer este ejercicio pudimos ver que con la correcta definición y buen planteamiento del problema, un agente de búsqueda puede resolver con facilidad una gran variedad de problemas.
+
+En nuestro caso, la elección de un algoritmo de búsqueda informada fue muy útil, ya que nos permitió abordar el problema con mayor eficacia y creatividad, evitando recurrir a la fuerza bruta como única alternativa. Al darle al agente un entendimiento del problema a través de la heurística, este pudo desempeñarse satisfactoriamente al tomar "atajos" pasando solo por los nodos que parecieran mas convenientes para llegar a la solución más rápido.
+
+Por otro lado, los resultados que obtuvimos al aplicar las diferentes heurísticas fueron muy interesantes, y nos permitieron ver lo importante que es darle al agente información de valor de manera que este tenga un entendimiento real del conjunto de estados.
+

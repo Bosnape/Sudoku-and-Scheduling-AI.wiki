@@ -22,9 +22,9 @@ Usaremos el algoritmo de A* Search para resolver el problema de Sudoku, ya que e
 El juego de Sudoku es un juego de logica que consiste en llenar un tablero de 9x9 con numeros del 1 al 9, de manera que cada fila, columna y region (3x3) contenga todos los numeros del 1 al 9.
 Asi, considerando esto, el espacio de estados es el conjunto de todas las configuraciones posibles de un tablero 9x9 a partir de un tablero inicial; siempre y cuando se cumplan las reglas del juego.
 
-- States (estados): Matrices de 9x9 con numeros del 1 al 9.
-- Actions (acciones): Poner un numero en una celda vacia (indicada por un 0).
-- Result (modelo de transicion): Una nueva celda llena con un numero del 1 al 9.
+- States (estados): Matrices de 9x9 con numeros del 0 al 9, donde el 0 indica una celda vacia.
+- Actions (acciones): Por razones de eficiencia tanto en tiempo como en memoria, la función actions(s) no devolverá todas las posibles acciones (colocar números del 1 al 9 en celdas vacías) que se pueden tomar en un estado n. En su lugar, implementamos la heurística Minimum Remaining Values (MRV), donde la función devolverá únicamente los valores válidos que se pueden colocar en la celda que tiene menos opciones disponibles. De esta manera, la función actions(s) identificará la "mejor" celda y sus posibles valores, lo que reduce mucho el tamaño de la cola de prioridad y hace mas rapida la búsqueda hacia el estado objetivo.
+- Result (modelo de transicion): Nueva matriz 9x9 que resulta de llenar una celda vacia con un numero del 1 al 9.
 - Action cost (costo): 1. Llenar cada celda tiene un costo de 1.
 
 Ejemplo de espacio de estados:
@@ -65,7 +65,7 @@ Por ende, h1(n) es consistente.
 
 ## Analisis y Conclusiones
 
-En el desarrollo del agente de búsqueda para la solución del sudoku pudimos ver como una correcta definición del espacio de estados y acciones hacen que un algoritmo tan general como lo es A* Search sea aplicable para diversos problemas. Si a un humano se le dan las tareas de encontrar la ruta mas corta entre dos lugares y resolver un sudoku, lo normal es que este plantee un paso a paso de su solución muy diferente en ambos casos. Pero al hacer este ejercicio pudimos ver que con la correcta definición y buen planteamiento del problema, un agente de búsqueda puede resolver con facilidad una gran variedad de problemas.
+En el desarrollo del agente de búsqueda para la solución del sudoku pudimos ver como una correcta definición del espacio de estados y acciones hacen que un algoritmo tan general como lo es A* Search sea aplicable para diversos problemas. Si a un humano se le dan las tareas de encontrar la ruta mas corta entre dos lugares y resolver un sudoku, lo normal es que este plantee un paso a paso de su solución muy diferente en ambos casos. Pero al hacer este ejercicio, pudimos ver que con la correcta definición y buen planteamiento del problema, un agente de búsqueda puede resolver con facilidad una gran variedad de problemas.
 
 En nuestro caso, la elección de un algoritmo de búsqueda informada fue muy útil, ya que nos permitió abordar el problema con mayor eficacia y creatividad, evitando recurrir a la fuerza bruta como única alternativa. Al darle al agente un entendimiento del problema a través de la heurística, este pudo desempeñarse satisfactoriamente al tomar "atajos" pasando solo por los nodos que parecieran mas convenientes para llegar a la solución más rápido.
 

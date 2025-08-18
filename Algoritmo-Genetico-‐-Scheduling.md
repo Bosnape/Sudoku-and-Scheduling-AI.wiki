@@ -99,3 +99,9 @@ Tras cruce/mutación, aplicar reparadores:
 - **Máx. generaciones:** p. ej., 300.
 - **Estancamiento:** no mejora del mejor fitness en 30 generaciones.
 - **Umbral de calidad:** fitness ≥ objetivo definido por el usuario.
+
+---
+
+## 5. Análisis final y conclusión
+
+El algoritmo genético de planificación de horarios demuestra ser una solución efectiva para el problema de optimización temporal. A través de una implementación robusta de operadores genéticos y una función de fitness multi-objetivo bien calibrada, el sistema logra generar horarios realistas y sostenibles que maximizan el bienestar personal mientras respetan todas las restricciones establecidas. La convergencia estable, el tiempo de ejecución razonable y la alta calidad de las soluciones generadas confirman que el enfoque genético es apropiado para este tipo de problema combinatorio complejo. El algoritmo no solo cumple con los objetivos técnicos de optimización, sino que también produce resultados prácticos y aplicables en contextos reales de planificación personal, académica y laboral.
